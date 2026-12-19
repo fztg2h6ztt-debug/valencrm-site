@@ -11,7 +11,7 @@ import postgres from 'npm:postgres@3.4.5';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 const ORIGINS = (env('VALENCRM_ORIGINS') ||
-  'https://valencrm.com,https://www.valencrm.com,https://fztg2h6ztt-debug.github.io').split(',').map((s) => s.trim());
+  'https://valencrm.com,https://www.valencrm.com').split(',').map((s) => s.trim());
 const TO = env('VALENCRM_BILDIRIM') || 'sggunaydinn@gmail.com';
 const SENDER = 'sggunaydinn@gmail.com'; // Brevo'da doğrulanmış gönderen
 
@@ -25,7 +25,12 @@ const headers = (origin: string) => ({
   'Content-Type': 'application/json',
 });
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+// Tek satırlık alanlar: kontrol karakterleri ve satır sonları atılır (e-posta başlığı enjeksiyonuna karşı).
+const str = (v: unknown, max: number) =>
+  typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max) : '';
+// Çok satırlı mesaj: satır sonları kalır, diğer kontrol karakterleri atılır.
+const text = (v: unknown, max: number) =>
+  typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ').trim().slice(0, max) : '';
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 async function sha256(s: string) {
@@ -65,7 +70,7 @@ Deno.serve(async (req) => {
     ekip: str(b.ekip, 40) || null,
     zaman: str(b.zaman, 60) || null,
     konu: str(b.konu, 60) || null,
-    mesaj: str(b.mesaj ?? b.not, 3000) || null,
+    mesaj: text(b.mesaj ?? b.not, 3000) || null,
     aydinlatma_okundu: b.aydinlatma === 'okudum',
     aydinlatma_surumu: str(b.aydinlatma_surumu, 20) || 'bilinmiyor',
     ticari_ileti_onay: b.ticari_ileti === 'evet',
@@ -93,8 +98,9 @@ Deno.serve(async (req) => {
       insert into valencrm.talepler ${sql({ ...r, ip_ozet, tarayici })}
       returning id, created_at`;
 
-    // KVKK saklama süresi: 2 yıldan eski talepleri sil.
-    await sql`delete from valencrm.talepler where created_at < now() - interval '2 years'`;
+    // KVKK saklama süresi: 2 yıldan eski talepleri sil. Kampanya onayı verilmişse onayın ispatı için kayıt kalır
+    // (onay geri alınınca elle silinir: ticari_ileti_onay = false yapılır, 2 yıl kuralına girer).
+    await sql`delete from valencrm.talepler where created_at < now() - interval '2 years' and not ticari_ileti_onay`;
 
     const key = env('BREVO_API_KEY');
     if (key) {
@@ -107,7 +113,7 @@ Deno.serve(async (req) => {
         ['Aydınlatma metni', 'Okudu (sürüm ' + r.aydinlatma_surumu + ')'], ['Talep no', String(row.id)],
       ];
       const filled = rows.filter(([, v]) => v);
-      const text = filled.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nYanıtla dediğinizde e-posta doğrudan talep sahibine gider.';
+      const plain = filled.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nYanıtla dediğinizde e-posta doğrudan talep sahibine gider.';
       const html = `<div style="font:15px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif;color:#111;max-width:620px">
 <h2 style="margin:0 0 12px;font-size:18px">Yeni ValenCRM ${esc(label)}</h2>
 <table style="border-collapse:collapse;width:100%">${filled
@@ -122,7 +128,7 @@ Deno.serve(async (req) => {
           to: [{ email: TO }],
           replyTo: { email: r.eposta, name: r.ad },
           subject: `Yeni ValenCRM ${label}: ${r.ad}${r.sirket ? ' (' + r.sirket + ')' : ''}`.slice(0, 200),
-          textContent: text,
+          textContent: plain,
           htmlContent: html,
           tags: ['valencrm-talep'],
         }),

@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://valencrm.com';
@@ -22,6 +23,33 @@ const NAV = [
 ];
 
 const FX = `<svg class="fx" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M-80 470C300 380 600 520 900 380S1260 120 1540 170" stroke="url(#rbx)" stroke-width="70" opacity=".08"/><path d="M-80 470C300 380 600 520 900 380S1260 120 1540 170" stroke="url(#rbx)" stroke-width="2"/><path d="M-60 540C360 440 660 560 960 420S1300 230 1520 260" stroke="url(#rbx)" stroke-width="1.2" opacity=".6"/></g></svg>`;
+
+
+// Açılış animasyonunu başlatan küçük satır içi betik. İçerik Güvenliği Politikası (CSP) bunu SHA-256 özetiyle izinler.
+const INTRO_JS = `{const d=document.documentElement;let s=location.hash==='#ana';if(!s)try{const u=new URL(document.referrer).pathname;s=u.indexOf('/blog/')>-1||/(platform|cozumler|ozellikler|sektorler|fiyatlandirma|hakkimizda|blog|iletisim|demo|kvkk|gizlilik|cerez|kosullar)[.]html$/.test(u)}catch(e){}if(!s){d.classList.add('intro');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('calm');setTimeout(()=>d.classList.add('go'),1600);setTimeout(()=>d.classList.remove('intro','go'),6000)}}`;
+const INTRO_HASH = createHash('sha256').update(INTRO_JS).digest('base64');
+const FORM_API = 'https://wbqhewfysavzhswcodmn.supabase.co';
+const csp = (intro) => [
+  "default-src 'self'",
+  `script-src 'self'${intro ? ` 'sha256-${INTRO_HASH}'` : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self' ${FORM_API}`,
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+const LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: 'ValenCRM', url: SITE + '/', logo: SITE + '/apple-touch-icon.png', email: 'info@valencrm.com' },
+    { '@type': 'WebSite', name: 'ValenCRM', url: SITE + '/', inLanguage: 'tr' },
+    { '@type': 'SoftwareApplication', name: 'ValenCRM', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, iOS', inLanguage: 'tr',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' } },
+  ],
+});
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -48,6 +76,8 @@ function layout(meta, body, file, depth) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${csp(meta.intro)}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(meta.title)}</title>
 <meta name="claude:search" content="${esc(meta.search || 'ValenCRM web sitesinin bir sayfası. Gece siyahı zemin, elektrik mavisi ve camgöbeği ışıklar, cam efektli kartlarla koyu, premium bir kurumsal yazılım sitesi. CRM yazılımı, SaaS web sitesi.')}">
 <meta name="description" content="${esc(meta.desc)}">
@@ -67,7 +97,7 @@ function layout(meta, body, file, depth) {
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="stylesheet" href="${up}assets/fonts.css">
 <link rel="stylesheet" href="${up}assets/style.css">
-${meta.intro ? `<script>{const d=document.documentElement;let s=location.hash==='#ana';if(!s)try{const u=new URL(document.referrer).pathname;s=u.indexOf('/blog/')>-1||/(platform|cozumler|ozellikler|sektorler|fiyatlandirma|hakkimizda|blog|iletisim|demo|kvkk|gizlilik|cerez|kosullar)[.]html$/.test(u)}catch(e){}if(!s){d.classList.add('intro');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('calm');setTimeout(()=>d.classList.add('go'),1600);setTimeout(()=>d.classList.remove('intro','go'),6000)}}</script>\n` : ''}${meta.ld ? `<script type="application/ld+json">${meta.ld}</script>\n` : ''}</head>
+${meta.intro ? `<script>${INTRO_JS}</script>\n` : ''}${meta.intro ? `<script type="application/ld+json">${LD}</script>\n` : ''}</head>
 <body>
 ${meta.intro ? intro : ''}
 ${sprite}

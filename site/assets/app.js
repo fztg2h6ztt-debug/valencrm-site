@@ -71,7 +71,7 @@
   for (const f of document.querySelectorAll('form[data-form]')) {
     const done = f.parentElement.querySelector('.done');
     // Talepler yalnızca gerçek sitede gönderilir; önizlemede hiçbir yere gitmez ve bu ekranda söylenir.
-    const live = /(^|\.)valencrm\.com$|\.github\.io$/.test(location.hostname);
+    const live = /(^|\.)valencrm\.com$/.test(location.hostname);
     const endpoint = live ? f.dataset.endpoint : '';
     const pv = done && done.querySelector('[data-preview]');
     if (pv && endpoint) pv.remove();
@@ -83,6 +83,7 @@
         const el = fl.querySelector('input,select,textarea');
         const bad = el && !el.checkValidity();
         fl.classList.toggle('bad', !!bad);
+        if (el) el.setAttribute('aria-invalid', bad ? 'true' : 'false');
         if (bad && ok) { el.focus(); ok = false; }
       }
       for (const c of f.querySelectorAll('.chk')) {
@@ -96,7 +97,7 @@
       const data = Object.fromEntries(new FormData(f));
             data.form = f.dataset.form;
       data.onay_zamani = new Date().toLocaleString('tr-TR');
-      data.aydinlatma_surumu = '2026-12-19';
+      data.aydinlatma_surumu = '2026-12-20';
       data.sure = Date.now() - opened;
       const url = endpoint;
       const btn = f.querySelector('button[type=submit]');
@@ -115,7 +116,7 @@
         if (n) n.hidden = false;
       }
     });
-    f.addEventListener('input', (e) => { const fl = e.target.closest('.fld,.chk'); if (fl) fl.classList.remove('bad'); });
+    f.addEventListener('input', (e) => { const fl = e.target.closest('.fld,.chk'); if (fl) fl.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); });
   }
 
   // Panel görseline hafif fare eğimi
