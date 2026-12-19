@@ -47,8 +47,28 @@
     const end = () => { clearTimeout(t); html.classList.remove('intro', 'go'); const i = $('intro'); if (i) i.remove(); };
     const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
       html.classList.add('go');
-      t = setTimeout(end, html.classList.contains('calm') ? 2600 : 3100);
+      const calm = html.classList.contains('calm');
+      t = setTimeout(end, calm ? 2600 : 4300);
+      if (!calm) decode();
     }));
+    // Yazı rastgele karakterlerden ValenCRM'e çözülür (yazı görünür olduğu an başlar).
+    const decode = () => {
+      const el = $('iword');
+      if (!el) return;
+      const target = 'ValenCRM', pool = '01#%&$@<>/ABCDEFXYZ';
+      const show = (chars) => { el.textContent = ''; const b = document.createElement('b'); b.textContent = chars.slice(0, 5); el.append(b, chars.slice(5)); };
+      setTimeout(() => {
+        const t0 = performance.now();
+        const tick = () => {
+          const k = Math.min(1, (performance.now() - t0) / 900), done = Math.floor(k * target.length);
+          let out = '';
+          for (let i = 0; i < target.length; i++) out += i < done ? target[i] : pool[Math.floor(Math.random() * pool.length)];
+          show(k < 1 ? out : target);
+          if (k < 1 && html.classList.contains('intro')) setTimeout(tick, 45);
+        };
+        tick();
+      }, 1100);
+    };
     const whenVisible = () => {
       if (document.visibilityState !== 'hidden') return start();
       const f = () => { if (document.visibilityState !== 'hidden') { removeEventListener('visibilitychange', f); start(); } };

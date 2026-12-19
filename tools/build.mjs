@@ -55,14 +55,16 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 
 const intro = `
 <div class="vintro" id="intro" aria-hidden="true">
+  <div class="i-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="i-lines"></div>
   <div class="i-box">
-    <div class="i-glow"></div>
-    <div class="i-beam"></div>
     <div class="i-mark">
-      <svg viewBox="0 0 34 30" width="132" height="116"><path class="i-a" d="M1 3h8l8 17 3.4-7.2 4.4 8.6L19.6 29h-5.2z"/><path class="i-b" d="M21.4 10.6 25.6 1H33L25.6 18z"/></svg>
+      <svg class="i-c1" viewBox="0 0 34 30"><path d="M1 3h8l8 17 3.4-7.2 4.4 8.6L19.6 29h-5.2z" fill="#ff3df0"/><path d="M21.4 10.6 25.6 1H33L25.6 18z" fill="#ff3df0"/></svg>
+      <svg class="i-c2" viewBox="0 0 34 30"><path d="M1 3h8l8 17 3.4-7.2 4.4 8.6L19.6 29h-5.2z" fill="#2fff9a"/><path d="M21.4 10.6 25.6 1H33L25.6 18z" fill="#2fff9a"/></svg>
+      <svg class="i-base" viewBox="0 0 34 30"><path d="M1 3h8l8 17 3.4-7.2 4.4 8.6L19.6 29h-5.2z" fill="url(#lg)"/><path d="M21.4 10.6 25.6 1H33L25.6 18z" fill="#3fe0ff"/></svg>
     </div>
-    <div class="i-word"><b>Valen</b>CRM</div>
-    <div class="i-tag">Yeni nesil CRM</div>
+    <div class="i-word" id="iword"><b>Valen</b>CRM</div>
+    <div class="i-tag">SİSTEM HAZIR</div>
   </div>
   <button class="i-skip" id="iskip" type="button">Geç</button>
 </div>`;
