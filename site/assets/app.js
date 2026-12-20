@@ -106,7 +106,7 @@
       const data = Object.fromEntries(new FormData(f));
             data.form = f.dataset.form;
       data.onay_zamani = new Date().toLocaleString('tr-TR');
-      data.aydinlatma_surumu = '2026-12-20';
+      data.aydinlatma_surumu = '2026-12-20-2';
       data.sure = Date.now() - opened;
       const url = endpoint;
       const btn = f.querySelector('button[type=submit]');

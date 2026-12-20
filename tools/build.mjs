@@ -10,6 +10,8 @@ import { createHash } from 'node:crypto';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://valencrm.com';
 const APP = 'https://fztg2h6ztt-debug.github.io/emlak-crm-mobil/';
+// iPhone uygulaması (Türkiye App Store)
+const STORE = 'https://apps.apple.com/tr/app/id6846528890';
 const sprite = readFileSync(join(root, 'src/sprite.html'), 'utf8');
 
 const NAV = [
@@ -79,7 +81,7 @@ function layout(meta, body, file, depth) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${csp(meta.intro)}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="strict-origin-when-cross-origin">${meta.redirect ? `\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="4; url=${up}${meta.redirect}">` : ''}
 <title>${esc(meta.title)}</title>
 <meta name="claude:search" content="${esc(meta.search || 'ValenCRM web sitesinin bir sayfası. Gece siyahı zemin, elektrik mavisi ve camgöbeği ışıklar, cam efektli kartlarla koyu, premium bir kurumsal yazılım sitesi. CRM yazılımı, SaaS web sitesi.')}">
 <meta name="description" content="${esc(meta.desc)}">
@@ -112,14 +114,14 @@ ${sprite}
     </nav>
     <div class="acts">
       <a class="in" href="${APP}">Giriş Yap</a>
-      <a class="btn pri sm" href="${up}demo.html">Demo Talep Et <svg><use href="#arr"/></svg></a>
+      <a class="btn pri sm" href="${APP}">Ücretsiz başla <svg><use href="#arr"/></svg></a>
       <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="icerik">
-${body.trim().replaceAll('{{up}}', up).replaceAll('{{app}}', APP).replaceAll('{{fx}}', FX)}
+${body.trim().replaceAll('{{up}}', up).replaceAll('{{app}}', APP).replaceAll('{{store}}', STORE).replaceAll('{{fx}}', FX)}
 </main>
 
 <footer class="foot">
@@ -128,7 +130,7 @@ ${body.trim().replaceAll('{{up}}', up).replaceAll('{{app}}', APP).replaceAll('{{
       <div class="about"><a class="logo" href="${up}index.html"><svg><use href="#logo"/></svg><span><b>Valen</b>CRM</span></a><p>Müşteri ilişkileri, satış ve iş akışlarını tek platformda toplayan Türkçe CRM yazılımı.</p></div>
       <div><h5>Platform</h5><ul><li><a href="${up}platform.html">Genel bakış</a></li><li><a href="${up}ozellikler.html">Özellikler</a></li><li><a href="${up}fiyatlandirma.html">Fiyatlandırma</a></li><li><a href="${APP}">Giriş yap</a></li></ul></div>
       <div><h5>Çözümler</h5><ul><li><a href="${up}cozumler.html">Ekiplere göre</a></li><li><a href="${up}sektorler.html#emlak">Emlak ofisleri</a></li><li><a href="${up}sektorler.html#insaat">İnşaat ve konut</a></li><li><a href="${up}sektorler.html#hizmet">Hizmet işletmeleri</a></li></ul></div>
-      <div><h5>Şirket</h5><ul><li><a href="${up}hakkimizda.html">Hakkımızda</a></li><li><a href="${up}blog.html">Blog</a></li><li><a href="${up}iletisim.html">İletişim</a></li><li><a href="${up}demo.html">Demo talebi</a></li></ul></div>
+      <div><h5>Şirket</h5><ul><li><a href="${up}hakkimizda.html">Hakkımızda</a></li><li><a href="${up}blog.html">Blog</a></li><li><a href="${up}iletisim.html">İletişim</a></li><li><a href="${STORE}" rel="noopener">iPhone uygulaması</a></li></ul></div>
       <div><h5>Yasal</h5><ul><li><a href="${up}kvkk.html">KVKK aydınlatma metni</a></li><li><a href="${up}gizlilik.html">Gizlilik politikası</a></li><li><a href="${up}cerez.html">Çerez politikası</a></li><li><a href="${up}kosullar.html">Kullanım koşulları</a></li><li><button class="linkbtn" id="ck" type="button">Çerez tercihleri</button></li></ul></div>
     </div>
     <div class="fbot"><span>© 2026 ValenCRM. Tüm hakları saklıdır.</span><span>Türkiye'de geliştirildi</span></div>
@@ -147,6 +149,7 @@ ${body.trim().replaceAll('{{up}}', up).replaceAll('{{app}}', APP).replaceAll('{{
 }
 
 const POSTS = [];
+const REDIRECTS = []; // yönlendirme sayfaları site haritasına girmez
 function build(dirIn, dirOut, depth, list) {
   for (const f of readdirSync(dirIn).sort()) {
     if (!f.endsWith('.html')) continue;
@@ -157,6 +160,7 @@ function build(dirIn, dirOut, depth, list) {
     const rel = (depth ? 'blog/' : '') + f;
     let body = raw.slice(m[0].length);
     if (depth) POSTS.push({ ...meta, href: rel });
+    if (meta.redirect) REDIRECTS.push(rel);
     body = body.replaceAll('{{posts}}', () => postCards());
     mkdirSync(dirOut, { recursive: true });
     // Site içinden ana sayfaya dönüşte #ana eklenir; açılış animasyonu yalnızca dışarıdan girişte oynar.
@@ -192,6 +196,7 @@ writeFileSync(join(out, '.nojekyll'), '');
 
 const today = new Date();
 const d = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+for (const r of REDIRECTS) { const k = pages.indexOf(r); if (k > -1) pages.splice(k, 1); }
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.sort().map((p) => `  <url><loc>${SITE}/${p === 'index.html' ? '' : p}</loc><lastmod>${d}</lastmod></url>`).join('\n')}

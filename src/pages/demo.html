@@ -1,50 +1,12 @@
-<!--{"title":"Demo Talep Et | ValenCRM","desc":"ValenCRM için ücretsiz canlı demo talep edin. Ekibinizin iş akışına göre 30 dakikalık bir gösterim planlayalım.","nav":""}-->
+<!--{"title":"Ücretsiz başla | ValenCRM","desc":"ValenCRM'i demo beklemeden hemen ücretsiz kullanmaya başlayın.","nav":"","redirect":"index.html#ana"}-->
 <section class="phero">
   {{fx}}
   <div class="wrap">
     <div class="txt">
-      <p class="crumb"><a href="{{up}}index.html">Ana sayfa</a> / Demo talebi</p>
-      <h1>30 dakikada <span class="grad">ValenCRM'i görün.</span></h1>
-      <p class="lead">Formu doldurun, size uygun bir saatte ekibinizin iş akışına göre canlı gösterim yapalım. Ücretsizdir, bağlayıcı değildir.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap fwrap">
-    <div>
-      <form class="form glass" data-form="demo" data-endpoint="https://wbqhewfysavzhswcodmn.supabase.co/functions/v1/valencrm-talep" novalidate>
-        <div class="frow">
-          <div class="fld"><label for="d-ad">Ad soyad</label><input id="d-ad" aria-describedby="d-ad-e" name="ad" autocomplete="name" required maxlength="80"><span class="err" id="d-ad-e">Adınızı yazın.</span></div>
-          <div class="fld"><label for="d-sirket">Şirket / ofis adı</label><input id="d-sirket" aria-describedby="d-sirket-e" name="sirket" autocomplete="organization" required maxlength="120"><span class="err" id="d-sirket-e">Şirket adını yazın.</span></div>
-        </div>
-        <div class="frow">
-          <div class="fld"><label for="d-eposta">İş e-postası</label><input id="d-eposta" aria-describedby="d-eposta-e" name="eposta" type="email" autocomplete="email" required maxlength="120"><span class="err" id="d-eposta-e">Geçerli bir e-posta yazın.</span></div>
-          <div class="fld"><label for="d-tel">Telefon <small>(isteğe bağlı)</small></label><input id="d-tel" aria-describedby="d-tel-e" name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{10,20}" maxlength="20"><span class="err" id="d-tel-e">Telefonu rakamla yazın.</span></div>
-        </div>
-        <div class="frow">
-          <div class="fld"><label for="d-sektor">Sektör</label><select id="d-sektor" aria-describedby="d-sektor-e" name="sektor" required><option value="">Seçin</option><option>Emlak ofisi</option><option>İnşaat ve konut projesi</option><option>Hizmet işletmesi</option><option>Diğer</option></select><span class="err" id="d-sektor-e">Bir sektör seçin.</span></div>
-          <div class="fld"><label for="d-kisi">Ekip büyüklüğü</label><select id="d-kisi" aria-describedby="d-kisi-e" name="ekip" required><option value="">Seçin</option><option>Yalnızca ben</option><option>2-5 kişi</option><option>6-20 kişi</option><option>21+ kişi</option></select><span class="err" id="d-kisi-e">Ekip büyüklüğünü seçin.</span></div>
-        </div>
-          <div class="fld"><label for="d-zaman">Size uygun zaman <small>(isteğe bağlı)</small></label><select id="d-zaman" aria-describedby="d-zaman-e" name="zaman"><option value="">Fark etmez</option><option>Hafta içi sabah</option><option>Hafta içi öğleden sonra</option><option>Hafta içi akşam</option></select><span class="err" id="d-zaman-e"></span></div>
-          <div class="fld"><label for="d-not">Görmek istedikleriniz <small>(isteğe bağlı)</small></label><textarea id="d-not" aria-describedby="d-not-e" name="not" maxlength="1500" placeholder="Örneğin: portföy takibi, ekip yetkileri, raporlar"></textarea><span class="err" id="d-not-e"></span></div>
-        <div class="cons">
-          <label class="chk"><input type="checkbox" id="d-kvkk" name="aydinlatma" value="okudum" required><span><a href="{{up}}kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum. Bilgilerimin talebime dönüş yapılması için işleneceğini biliyorum. <em style="font-style:normal;color:#ff8a8a">*</em></span></label>
-          <label class="chk"><input type="checkbox" id="d-iys" name="ticari_ileti" value="evet"><span>ValenCRM'den kampanya ve yenilikler hakkında e-posta ve SMS almak istiyorum. (İsteğe bağlı, istediğim zaman vazgeçebilirim.)</span></label>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="d-web">Web sitesi</label><input id="d-web" name="web" tabindex="-1" autocomplete="off"></div>
-        <button class="btn pri" type="submit">Demo talebini gönder <svg><use href="#arr"/></svg></button>
-        <p class="fnote err" role="alert" hidden>Talebiniz gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da e-posta ile yazın.</p>
-      </form>
-      <div class="done glass" tabindex="-1" role="status">
-        <b>Teşekkürler, talebiniz alındı.</b>
-        <p>Demo için size verdiğiniz e-posta veya telefondan dönüş yapacağız.</p>
-        <p class="fnote" data-preview style="margin-top:10px">Önizleme sürümü: bu form henüz bir sisteme bağlı değil, bilgiler hiçbir yere gönderilmedi.</p>
-      </div>
-    </div>
-    <div class="side-info">
-      <div class="card glass"><div class="ico"><svg><use href="#play"/></svg></div><h3>Demoda neler var?</h3><ul class="checks" style="margin-top:14px"><li><svg><use href="#chk"/></svg><div><span>Sizin iş akışınıza göre canlı gösterim</span></div></li><li><svg><use href="#chk"/></svg><div><span>Ekip kurulumu ve yetkiler</span></div></li><li><svg><use href="#chk"/></svg><div><span>Plan ve fiyat önerisi</span></div></li><li><svg><use href="#chk"/></svg><div><span>Sorularınıza yanıt</span></div></li></ul></div>
-      <div class="card glass"><div class="ico"><svg><use href="#shield"/></svg></div><h3>Bilgileriniz güvende</h3><p>Formdaki bilgileri yalnızca talebinize dönüş için kullanırız. Ayrıntılar <a href="{{up}}kvkk.html" style="color:var(--cyan)">Aydınlatma Metni</a>'nde.</p></div>
+      <p class="crumb"><a href="{{up}}index.html#ana">Ana sayfa</a></p>
+      <h1>Demo beklemeden <span class="grad">hemen başlayın.</span></h1>
+      <p class="lead">31 Aralık 2027'ye kadar tüm özellikler ücretsiz olduğu için demo formunu kaldırdık. Web'de hesap açın ya da iPhone uygulamasını indirin. Sizi ana sayfaya yönlendiriyoruz.</p>
+      <div class="cta"><a class="btn pri" href="{{app}}">Ücretsiz başla <svg><use href="#arr"/></svg></a><a class="btn sec" href="{{store}}" rel="noopener"><svg><use href="#phone"/></svg> App Store'dan indir</a></div>
     </div>
   </div>
 </section>
