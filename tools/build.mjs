@@ -10,6 +10,8 @@ import { createHash } from 'node:crypto';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://valencrm.com';
 const APP = 'https://fztg2h6ztt-debug.github.io/emlak-crm-mobil/';
+// Hesap aç sekmesiyle açılan kayıt adresi (Ücretsiz başla düğmeleri)
+const SIGNUP = APP + '?mod=kayit';
 // iPhone uygulaması (Türkiye App Store)
 const STORE = 'https://apps.apple.com/tr/app/id6846528890';
 const sprite = readFileSync(join(root, 'src/sprite.html'), 'utf8');
@@ -118,14 +120,14 @@ ${sprite}
     </nav>
     <div class="acts">
       <a class="in" href="${APP}">Giriş Yap</a>
-      <a class="btn pri sm" href="${APP}">Ücretsiz başla <svg><use href="#arr"/></svg></a>
+      <a class="btn pri sm" href="${SIGNUP}">Ücretsiz başla <svg><use href="#arr"/></svg></a>
       <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="icerik">
-${body.trim().replaceAll('{{up}}', up).replaceAll('{{app}}', APP).replaceAll('{{store}}', STORE).replaceAll('{{fx}}', FX)}
+${body.trim().replaceAll('{{up}}', up).replaceAll('{{signup}}', SIGNUP).replaceAll('{{store}}', STORE).replaceAll('{{fx}}', FX)}
 </main>
 
 <footer class="foot">
