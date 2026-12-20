@@ -29,6 +29,9 @@ const FX = `<svg class="fx" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid
 
 // Açılış animasyonunu başlatan küçük satır içi betik. İçerik Güvenliği Politikası (CSP) bunu SHA-256 özetiyle izinler.
 const INTRO_JS = `{const d=document.documentElement;let s=location.hash==='#ana';if(!s)try{const u=new URL(document.referrer).pathname;s=u.indexOf('/blog/')>-1||/(platform|cozumler|ozellikler|sektorler|fiyatlandirma|hakkimizda|blog|iletisim|demo|kvkk|gizlilik|cerez|kosullar)[.]html$/.test(u)}catch(e){}if(!s){d.classList.add('intro');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('calm');setTimeout(()=>d.classList.add('go'),1600);setTimeout(()=>d.classList.remove('intro','go'),6000)}}`;
+// Site şifresiz (http) adresle açılırsa hemen https'e geçer; aksi halde bazı tarayıcılar
+// CSP nedeniyle stil dosyasını yüklemeyip sayfayı stilsiz gösteriyor. CSP satırından önce durduğu için özet gerekmez.
+const HTTPS_JS = `if(location.protocol==='http:'&&/(^|\\.)valencrm\\.com$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)`;
 const INTRO_HASH = createHash('sha256').update(INTRO_JS).digest('base64');
 const FORM_API = 'https://wbqhewfysavzhswcodmn.supabase.co';
 const csp = (intro) => [
@@ -79,6 +82,7 @@ function layout(meta, body, file, depth) {
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>${HTTPS_JS}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${csp(meta.intro)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">${meta.redirect ? `\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="4; url=${up}${meta.redirect}">` : ''}
