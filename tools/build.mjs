@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://valencrm.com';
-const APP = 'https://fztg2h6ztt-debug.github.io/emlak-crm-mobil/';
+const APP = 'https://app.valencrm.com/';
 // Hesap aç sekmesiyle açılan kayıt adresi (Ücretsiz başla düğmeleri)
 const SIGNUP = APP + '?mod=kayit';
 // iPhone uygulaması (Türkiye App Store)
