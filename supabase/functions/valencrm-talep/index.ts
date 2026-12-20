@@ -13,7 +13,7 @@ const env = (k: string) => Deno.env.get(k) ?? '';
 const ORIGINS = (env('VALENCRM_ORIGINS') ||
   'https://valencrm.com,https://www.valencrm.com').split(',').map((s) => s.trim());
 const TO = env('VALENCRM_BILDIRIM') || 'sggunaydinn@gmail.com';
-const SENDER = 'sggunaydinn@gmail.com'; // Brevo'da doğrulanmış gönderen
+const SENDER = 'info@valencrm.com'; // Brevo'da doğrulanmış gönderen (valencrm.com alan adı DKIM/DMARC ile, 20.12.2026)
 
 const sql = postgres(env('SUPABASE_DB_URL'), { max: 1, prepare: false, idle_timeout: 20 });
 
@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
         method: 'POST',
         headers: { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          sender: { email: SENDER, name: 'ValenCRM Site' },
+          sender: { email: SENDER, name: 'ValenCRM' },
           to: [{ email: TO }],
           replyTo: { email: r.eposta, name: r.ad },
           subject: `Yeni ValenCRM ${label}: ${r.ad}${r.sirket ? ' (' + r.sirket + ')' : ''}`.slice(0, 200),
