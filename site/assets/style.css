@@ -206,7 +206,9 @@ p{margin:0}
 .plan li{display:flex;gap:10px}
 .plan li svg{width:18px;height:18px;flex:none;color:var(--cyan);margin-top:3px}
 .badge{align-self:flex-start;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--grad);color:#03101f}
-@media(max-width:960px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px}}
+.plans.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.plan .price small{margin-left:4px}
+@media(max-width:960px){.plans,.plans.two{grid-template-columns:minmax(0,1fr);max-width:560px}}
 
 /* Referans yer tutucu */
 .refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

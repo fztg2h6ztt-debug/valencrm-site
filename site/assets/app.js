@@ -14,17 +14,6 @@
     });
   }
 
-  // Fiyat dönemi
-  const pm = $('pm'), py = $('py'), pp = $('pp'), pn = $('pn');
-  const setPeriod = (yearly) => {
-    if (!pm) return;
-    pm.setAttribute('aria-pressed', String(!yearly));
-    py.setAttribute('aria-pressed', String(yearly));
-    pp.innerHTML = yearly ? '₺1.490 <small>/ yıl</small>' : '₺149 <small>/ ay</small>';
-    pn.textContent = yearly ? 'Yıllık ödemede iki ay bizden: aylık 124 TL’ye denk gelir.' : 'Aylık faturalandırılır, istediğiniz zaman iptal edin.';
-  };
-  if (pm) { pm.addEventListener('click', () => setPeriod(false)); py.addEventListener('click', () => setPeriod(true)); }
-
   // Çerez bildirimi
   const KEY = 'valencrm-cerez';
   const ck = $('cookie');
